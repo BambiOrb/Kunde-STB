@@ -23,6 +23,7 @@ Bilder und längere Originaltexte sind Platzhalter (siehe unten).
 | `admin.php`      | Passwortgeschütztes Dashboard für Kontaktanfragen             |
 | `config.php`     | Konfiguration (liest Login/Empfänger-Mail aus config.local.php bzw. Umgebungsvariablen, siehe unten) |
 | `config.local.php.example` | Vorlage für lokale Zugangsdaten – kopieren nach `config.local.php` (nicht eingecheckt) |
+| `.htaccess`      | Weiterleitungen (http → https, www → ohne www) und Header für die digitalNow-Vorschau. Versteckte Datei: im FTP-Programm „versteckte Dateien anzeigen“ aktivieren und nach Änderungen manuell hochladen |
 
 ## ⚠️ Wo editieren? `src/` ist die Quelle, die Root-Dateien sind der Build
 Header, Navigation, Footer und die Script-Tags waren früher in allen 8

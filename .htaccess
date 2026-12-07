@@ -1,5 +1,15 @@
 RewriteEngine On
 
+# http -> https: jeder Aufruf ueber http:// wird dauerhaft (301) auf https:// umgeleitet.
+# - X-Forwarded-Proto: verhindert eine Weiterleitungsschleife, falls der Hoster HTTPS
+#   vor dem Webserver beendet (Proxy/Load Balancer) und %{HTTPS} deshalb nicht "on" ist.
+# - .well-known/acme-challenge bleibt ausgenommen, damit die automatische
+#   Zertifikatserneuerung (Let's Encrypt) nie an der Weiterleitung scheitert.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
 # about-us (ohne www, ohne .html) -> about-us.html
 RewriteCond %{HTTP_HOST} ^www\.stbatelier\.ch$ [OR]
 RewriteCond %{REQUEST_URI} ^/about-us$
